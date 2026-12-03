@@ -33,6 +33,10 @@ public class JdbcProductDao implements ProductDao {
                     + "JOIN categoria c ON c.id_categoria = p.id_categoria "
                     + "JOIN proveedor v ON v.id_proveedor = p.id_proveedor";
     private static final String SQL_FIND_BY_ID = SQL_SELECT + " WHERE p.id_producto = ?";
+    private static final String SQL_FIND_BY_SKU = SQL_SELECT + " WHERE p.sku = ?";
+    private static final String SQL_FIND_BY_CATEGORY =
+            SQL_SELECT + " WHERE p.id_categoria = ? ORDER BY p.id_producto";
+    private static final String SQL_FIND_ALL = SQL_SELECT + " ORDER BY p.id_producto";
 
     private final DatabaseConnection databaseConnection;
 
@@ -80,17 +84,34 @@ public class JdbcProductDao implements ProductDao {
 
     @Override
     public List<Product> findAll() {
-        throw new UnsupportedOperationException("Pending T-12");
+        try (Connection connection = databaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(SQL_FIND_ALL)) {
+            return readAll(statement);
+        } catch (SQLException e) {
+            throw SqlExceptionTranslator.translate(e, ENTITY);
+        }
     }
 
     @Override
     public Optional<Product> findBySku(String sku) {
-        throw new UnsupportedOperationException("Pending T-12");
+        try (Connection connection = databaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(SQL_FIND_BY_SKU)) {
+            statement.setString(1, sku);
+            return readAll(statement).stream().findFirst();
+        } catch (SQLException e) {
+            throw SqlExceptionTranslator.translate(e, ENTITY);
+        }
     }
 
     @Override
     public List<Product> findByCategoryId(int categoryId) {
-        throw new UnsupportedOperationException("Pending T-12");
+        try (Connection connection = databaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(SQL_FIND_BY_CATEGORY)) {
+            statement.setInt(1, categoryId);
+            return readAll(statement);
+        } catch (SQLException e) {
+            throw SqlExceptionTranslator.translate(e, ENTITY);
+        }
     }
 
     @Override
