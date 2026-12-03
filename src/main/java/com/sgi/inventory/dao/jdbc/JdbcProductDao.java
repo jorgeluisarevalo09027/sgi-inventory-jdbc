@@ -41,6 +41,9 @@ public class JdbcProductDao implements ProductDao {
             "UPDATE producto SET sku = ?, nombre = ?, descripcion = ?, id_categoria = ?, id_proveedor = ?, "
                     + "precio_unitario = ?, stock_actual = ?, stock_minimo = ? WHERE id_producto = ?";
     private static final String SQL_DELETE = "DELETE FROM producto WHERE id_producto = ?";
+    private static final String SQL_FIND_LOW_STOCK = SQL_SELECT
+            + " WHERE p.stock_actual <= p.stock_minimo"
+            + " ORDER BY (p.stock_minimo - p.stock_actual) DESC, p.id_producto";
 
     private final DatabaseConnection databaseConnection;
 
@@ -150,7 +153,12 @@ public class JdbcProductDao implements ProductDao {
 
     @Override
     public List<Product> findLowStock() {
-        throw new UnsupportedOperationException("Pending T-14");
+        try (Connection connection = databaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(SQL_FIND_LOW_STOCK)) {
+            return readAll(statement);
+        } catch (SQLException e) {
+            throw SqlExceptionTranslator.translate(e, ENTITY);
+        }
     }
 
     /**
