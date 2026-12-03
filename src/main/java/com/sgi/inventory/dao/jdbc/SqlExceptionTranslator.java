@@ -15,9 +15,13 @@ final class SqlExceptionTranslator {
 
     /** MySQL error: duplicate value in a unique key. */
     private static final int ERROR_DUPLICATE_ENTRY = 1062;
-    /** MySQL error: the row is referenced by another table (delete or update). */
+    /** MySQL error: the row is referenced by another table (delete or update, RESTRICT rule). */
+    private static final int ERROR_ROW_IS_REFERENCED_RESTRICT = 1217;
+    /** MySQL error: the row is referenced by another table (delete or update, NO ACTION rule). */
     private static final int ERROR_ROW_IS_REFERENCED = 1451;
-    /** MySQL error: the referenced row does not exist (insert or update). */
+    /** MySQL error: the referenced row does not exist (insert or update, RESTRICT rule). */
+    private static final int ERROR_NO_REFERENCED_ROW_RESTRICT = 1216;
+    /** MySQL error: the referenced row does not exist (insert or update, NO ACTION rule). */
     private static final int ERROR_NO_REFERENCED_ROW = 1452;
     /** MySQL error: a CHECK constraint was violated. */
     private static final int ERROR_CHECK_VIOLATED = 3819;
@@ -37,10 +41,12 @@ final class SqlExceptionTranslator {
             case ERROR_DUPLICATE_ENTRY:
                 return new DuplicateEntryException(
                         "Ya existe un registro de " + entity + " con el mismo valor único.", e);
+            case ERROR_ROW_IS_REFERENCED_RESTRICT:
             case ERROR_ROW_IS_REFERENCED:
                 return new ReferenceViolationException(
                         "No se puede eliminar el registro de " + entity
                                 + " porque tiene registros asociados.", e);
+            case ERROR_NO_REFERENCED_ROW_RESTRICT:
             case ERROR_NO_REFERENCED_ROW:
                 return new ReferenceViolationException(
                         "El registro de " + entity + " hace referencia a un dato que no existe.", e);
