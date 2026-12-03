@@ -8,6 +8,15 @@ public class DuplicateEntryException extends DataAccessException {
     private static final long serialVersionUID = 1L;
 
     /**
+     * Creates the exception without an underlying database error.
+     *
+     * @param message description of the duplicated value
+     */
+    public DuplicateEntryException(String message) {
+        super(message);
+    }
+
+    /**
      * Creates the exception.
      *
      * @param message description of the duplicated value
