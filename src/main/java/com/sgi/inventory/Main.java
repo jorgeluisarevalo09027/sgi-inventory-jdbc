@@ -2,10 +2,14 @@ package com.sgi.inventory;
 
 import com.sgi.inventory.config.DatabaseConnection;
 import com.sgi.inventory.dao.jdbc.JdbcCategoryDao;
+import com.sgi.inventory.dao.jdbc.JdbcSupplierDao;
 import com.sgi.inventory.exception.DataAccessException;
 import com.sgi.inventory.service.CategoryService;
+import com.sgi.inventory.service.SupplierService;
 import com.sgi.inventory.ui.CategoryMenu;
 import com.sgi.inventory.ui.ConsoleInput;
+import com.sgi.inventory.ui.MainMenu;
+import com.sgi.inventory.ui.SupplierMenu;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -32,7 +36,11 @@ public final class Main {
 
             ConsoleInput input = new ConsoleInput();
             CategoryService categoryService = new CategoryService(new JdbcCategoryDao(databaseConnection));
-            new CategoryMenu(categoryService, input).show();
+            SupplierService supplierService = new SupplierService(new JdbcSupplierDao(databaseConnection));
+            new MainMenu(
+                    new CategoryMenu(categoryService, input),
+                    new SupplierMenu(supplierService, input),
+                    input).show();
         } catch (DataAccessException e) {
             System.err.println("Error: " + e.getMessage());
             System.exit(1);
