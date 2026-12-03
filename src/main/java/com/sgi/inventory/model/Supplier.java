@@ -51,50 +51,110 @@ public class Supplier {
         this.supplierId = supplierId;
     }
 
+    /**
+     * Returns the identifier of the supplier.
+     *
+     * @return the identifier of the supplier
+     */
     public int getSupplierId() {
         return supplierId;
     }
 
+    /**
+     * Sets the identifier of the supplier.
+     *
+     * @param supplierId the new value
+     */
     public void setSupplierId(int supplierId) {
         this.supplierId = supplierId;
     }
 
+    /**
+     * Returns the company name.
+     *
+     * @return the company name
+     */
     public String getCompanyName() {
         return companyName;
     }
 
+    /**
+     * Sets the company name.
+     *
+     * @param companyName the new value
+     */
     public void setCompanyName(String companyName) {
         this.companyName = companyName;
     }
 
+    /**
+     * Returns the tax identification number (NIT).
+     *
+     * @return the tax identification number (NIT)
+     */
     public String getTaxId() {
         return taxId;
     }
 
+    /**
+     * Sets the tax identification number (NIT).
+     *
+     * @param taxId the new value
+     */
     public void setTaxId(String taxId) {
         this.taxId = taxId;
     }
 
+    /**
+     * Returns the optional phone, may be {@code null}.
+     *
+     * @return the optional phone, may be {@code null}
+     */
     public String getPhone() {
         return phone;
     }
 
+    /**
+     * Sets the optional phone, may be {@code null}.
+     *
+     * @param phone the new value
+     */
     public void setPhone(String phone) {
         this.phone = phone;
     }
 
+    /**
+     * Returns the optional e-mail, may be {@code null}.
+     *
+     * @return the optional e-mail, may be {@code null}
+     */
     public String getEmail() {
         return email;
     }
 
+    /**
+     * Sets the optional e-mail, may be {@code null}.
+     *
+     * @param email the new value
+     */
     public void setEmail(String email) {
         this.email = email;
     }
 
+    /**
+     * Returns the optional address, may be {@code null}.
+     *
+     * @return the optional address, may be {@code null}
+     */
     public String getAddress() {
         return address;
     }
 
+    /**
+     * Sets the optional address, may be {@code null}.
+     *
+     * @param address the new value
+     */
     public void setAddress(String address) {
         this.address = address;
     }

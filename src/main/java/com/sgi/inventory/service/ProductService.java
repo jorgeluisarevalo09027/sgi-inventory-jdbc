@@ -151,7 +151,8 @@ public class ProductService {
         requireText(product.getName(), "El nombre", MAX_NAME_LENGTH);
         String description = product.getDescription();
         if (description != null && description.length() > MAX_DESCRIPTION_LENGTH) {
-            throw new ValidationException("La descripción no puede superar " + MAX_DESCRIPTION_LENGTH + " caracteres.");
+            throw new ValidationException(
+                    "La descripción no puede superar " + MAX_DESCRIPTION_LENGTH + " caracteres.");
         }
         validatePrice(product.getUnitPrice());
         if (product.getCurrentStock() < 0) {
@@ -170,10 +171,12 @@ public class ProductService {
             throw new ValidationException("El precio unitario no puede ser negativo.");
         }
         if (unitPrice.scale() > MAX_PRICE_DECIMALS && unitPrice.stripTrailingZeros().scale() > MAX_PRICE_DECIMALS) {
-            throw new ValidationException("El precio unitario admite como máximo " + MAX_PRICE_DECIMALS + " decimales.");
+            throw new ValidationException(
+                    "El precio unitario admite como máximo " + MAX_PRICE_DECIMALS + " decimales.");
         }
         if (unitPrice.compareTo(MAX_UNIT_PRICE) > 0) {
-            throw new ValidationException("El precio unitario no puede superar " + MAX_UNIT_PRICE.toPlainString() + ".");
+            throw new ValidationException(
+                    "El precio unitario no puede superar " + MAX_UNIT_PRICE.toPlainString() + ".");
         }
     }
 
