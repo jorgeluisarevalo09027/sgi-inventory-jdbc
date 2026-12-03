@@ -38,26 +38,56 @@ public class Category {
         this.categoryId = categoryId;
     }
 
+    /**
+     * Returns the identifier of the category.
+     *
+     * @return the identifier of the category
+     */
     public int getCategoryId() {
         return categoryId;
     }
 
+    /**
+     * Sets the identifier of the category.
+     *
+     * @param categoryId the new value
+     */
     public void setCategoryId(int categoryId) {
         this.categoryId = categoryId;
     }
 
+    /**
+     * Returns the name.
+     *
+     * @return the name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Sets the name.
+     *
+     * @param name the new value
+     */
     public void setName(String name) {
         this.name = name;
     }
 
+    /**
+     * Returns the optional description, may be {@code null}.
+     *
+     * @return the optional description, may be {@code null}
+     */
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Sets the optional description, may be {@code null}.
+     *
+     * @param description the new value
+     */
     public void setDescription(String description) {
         this.description = description;
     }

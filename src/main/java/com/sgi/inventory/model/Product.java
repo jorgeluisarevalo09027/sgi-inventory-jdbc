@@ -53,74 +53,164 @@ public class Product {
         this.minimumStock = minimumStock;
     }
 
+    /**
+     * Returns the identifier of the product.
+     *
+     * @return the identifier of the product
+     */
     public int getProductId() {
         return productId;
     }
 
+    /**
+     * Sets the identifier of the product.
+     *
+     * @param productId the new value
+     */
     public void setProductId(int productId) {
         this.productId = productId;
     }
 
+    /**
+     * Returns the unique SKU code.
+     *
+     * @return the unique SKU code
+     */
     public String getSku() {
         return sku;
     }
 
+    /**
+     * Sets the unique SKU code.
+     *
+     * @param sku the new value
+     */
     public void setSku(String sku) {
         this.sku = sku;
     }
 
+    /**
+     * Returns the name.
+     *
+     * @return the name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Sets the name.
+     *
+     * @param name the new value
+     */
     public void setName(String name) {
         this.name = name;
     }
 
+    /**
+     * Returns the optional description, may be {@code null}.
+     *
+     * @return the optional description, may be {@code null}
+     */
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Sets the optional description, may be {@code null}.
+     *
+     * @param description the new value
+     */
     public void setDescription(String description) {
         this.description = description;
     }
 
+    /**
+     * Returns the identifier of the category.
+     *
+     * @return the identifier of the category
+     */
     public int getCategoryId() {
         return categoryId;
     }
 
+    /**
+     * Sets the identifier of the category.
+     *
+     * @param categoryId the new value
+     */
     public void setCategoryId(int categoryId) {
         this.categoryId = categoryId;
     }
 
+    /**
+     * Returns the identifier of the supplier.
+     *
+     * @return the identifier of the supplier
+     */
     public int getSupplierId() {
         return supplierId;
     }
 
+    /**
+     * Sets the identifier of the supplier.
+     *
+     * @param supplierId the new value
+     */
     public void setSupplierId(int supplierId) {
         this.supplierId = supplierId;
     }
 
+    /**
+     * Returns the price per unit.
+     *
+     * @return the price per unit
+     */
     public BigDecimal getUnitPrice() {
         return unitPrice;
     }
 
+    /**
+     * Sets the price per unit.
+     *
+     * @param unitPrice the new value
+     */
     public void setUnitPrice(BigDecimal unitPrice) {
         this.unitPrice = unitPrice;
     }
 
+    /**
+     * Returns the units currently in stock.
+     *
+     * @return the units currently in stock
+     */
     public int getCurrentStock() {
         return currentStock;
     }
 
+    /**
+     * Sets the units currently in stock.
+     *
+     * @param currentStock the new value
+     */
     public void setCurrentStock(int currentStock) {
         this.currentStock = currentStock;
     }
 
+    /**
+     * Returns the minimum stock level.
+     *
+     * @return the minimum stock level
+     */
     public int getMinimumStock() {
         return minimumStock;
     }
 
+    /**
+     * Sets the minimum stock level.
+     *
+     * @param minimumStock the new value
+     */
     public void setMinimumStock(int minimumStock) {
         this.minimumStock = minimumStock;
     }
@@ -134,6 +224,11 @@ public class Product {
         return categoryName;
     }
 
+    /**
+     * Sets the category name loaded by a join.
+     *
+     * @param categoryName the new value
+     */
     public void setCategoryName(String categoryName) {
         this.categoryName = categoryName;
     }
@@ -147,6 +242,11 @@ public class Product {
         return supplierName;
     }
 
+    /**
+     * Sets the supplier name loaded by a join.
+     *
+     * @param supplierName the new value
+     */
     public void setSupplierName(String supplierName) {
         this.supplierName = supplierName;
     }
