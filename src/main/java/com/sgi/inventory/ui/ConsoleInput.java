@@ -1,5 +1,6 @@
 package com.sgi.inventory.ui;
 
+import java.math.BigDecimal;
 import java.nio.charset.Charset;
 import java.util.Scanner;
 
@@ -65,6 +66,63 @@ public class ConsoleInput {
     }
 
     /**
+     * Reads an integer. An empty answer keeps the current value.
+     *
+     * @param prompt       text shown to the user
+     * @param currentValue current value
+     * @return the new value or the current one
+     */
+    public int readIntKeepingCurrent(String prompt, int currentValue) {
+        while (true) {
+            String answer = readText(prompt + " [" + currentValue + "] (Enter = conservar): ");
+            if (answer.isEmpty()) {
+                return currentValue;
+            }
+            try {
+                return Integer.parseInt(answer);
+            } catch (NumberFormatException e) {
+                System.out.println("Valor inválido. Ingrese un número entero.");
+            }
+        }
+    }
+
+    /**
+     * Reads a decimal number. A comma is accepted as decimal separator.
+     *
+     * @param prompt text shown to the user
+     * @return the number entered
+     */
+    public BigDecimal readDecimal(String prompt) {
+        while (true) {
+            BigDecimal value = parseDecimal(readText(prompt));
+            if (value != null) {
+                return value;
+            }
+            System.out.println("Valor inválido. Ingrese un número, por ejemplo 15000 o 15000.50.");
+        }
+    }
+
+    /**
+     * Reads a decimal number. An empty answer keeps the current value.
+     *
+     * @param prompt       text shown to the user
+     * @param currentValue current value
+     * @return the new value or the current one
+     */
+    public BigDecimal readDecimalKeepingCurrent(String prompt, BigDecimal currentValue) {
+        while (true) {
+            String answer = readText(prompt + " [" + currentValue.toPlainString() + "] (Enter = conservar): ");
+            if (answer.isEmpty()) {
+                return currentValue;
+            }
+            BigDecimal value = parseDecimal(answer);
+            if (value != null) {
+                return value;
+            }
+            System.out.println("Valor inválido. Ingrese un número, por ejemplo 15000 o 15000.50.");
+        }
+    }
+    /**
      * Asks a yes or no question.
      *
      * @param prompt question shown to the user
@@ -73,5 +131,16 @@ public class ConsoleInput {
     public boolean confirm(String prompt) {
         String answer = readText(prompt + " (s/n): ").toLowerCase();
         return "s".equals(answer) || "si".equals(answer) || "sí".equals(answer);
+    }
+
+    /**
+     * Converts text to a decimal number, or returns {@code null} if the text is not a number.
+     */
+    private BigDecimal parseDecimal(String text) {
+        try {
+            return new BigDecimal(text.replace(',', '.'));
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 }
