@@ -37,6 +37,10 @@ public class JdbcProductDao implements ProductDao {
     private static final String SQL_FIND_BY_CATEGORY =
             SQL_SELECT + " WHERE p.id_categoria = ? ORDER BY p.id_producto";
     private static final String SQL_FIND_ALL = SQL_SELECT + " ORDER BY p.id_producto";
+    private static final String SQL_UPDATE =
+            "UPDATE producto SET sku = ?, nombre = ?, descripcion = ?, id_categoria = ?, id_proveedor = ?, "
+                    + "precio_unitario = ?, stock_actual = ?, stock_minimo = ? WHERE id_producto = ?";
+    private static final String SQL_DELETE = "DELETE FROM producto WHERE id_producto = ?";
 
     private final DatabaseConnection databaseConnection;
 
@@ -116,12 +120,32 @@ public class JdbcProductDao implements ProductDao {
 
     @Override
     public boolean update(Product product) {
-        throw new UnsupportedOperationException("Pending T-13");
+        try (Connection connection = databaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(SQL_UPDATE)) {
+            statement.setString(1, product.getSku());
+            statement.setString(2, product.getName());
+            statement.setString(3, product.getDescription());
+            statement.setInt(4, product.getCategoryId());
+            statement.setInt(5, product.getSupplierId());
+            statement.setBigDecimal(6, product.getUnitPrice());
+            statement.setInt(7, product.getCurrentStock());
+            statement.setInt(8, product.getMinimumStock());
+            statement.setInt(9, product.getProductId());
+            return statement.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw SqlExceptionTranslator.translate(e, ENTITY);
+        }
     }
 
     @Override
     public boolean deleteById(int id) {
-        throw new UnsupportedOperationException("Pending T-13");
+        try (Connection connection = databaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(SQL_DELETE)) {
+            statement.setInt(1, id);
+            return statement.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw SqlExceptionTranslator.translate(e, ENTITY);
+        }
     }
 
     @Override
